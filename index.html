@@ -1,158 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOYSAL COMPUTER & PHOTOCOPY</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --red:#ff3155;
- --blue:#398bff;
- --purple:#a855f7;
- --cyan:#22e6ff;
-}
-body{
- margin:0;
- color:#fff;
- font-family:system-ui,"Noto Sans Bengali",sans-serif;
- background:
- radial-gradient(ellipse at 10% 10%,#7025a944,transparent 35%),
- radial-gradient(ellipse at 90% 30%,#087fc944,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#d9234540,transparent 40%),
- #080b18;
- background-attachment:fixed;
-}
-header{
- position:relative;
- overflow:hidden;
- text-align:center;
- padding:55px 15px 40px;
- background:linear-gradient(130deg,#14112b,#101e42,#32113e);
- border-bottom:2px solid #a855f7;
- box-shadow:0 10px 45px #7c3aed55;
-}
-header:before,header:after{
- content:"";
- position:absolute;
- width:220px;height:220px;
- border-radius:50%;
- filter:blur(70px);
- opacity:.6;
- animation:glow 5s infinite alternate;
- pointer-events:none;
-}
-header:before{background:#00d9ff;top:-100px;left:-70px}
-header:after{background:#e600ff;right:-80px;bottom:-120px}
-@keyframes glow{
- from{transform:scale(.8)}
- to{transform:scale(1.4)}
-}
-.logo{
- position:relative;
- z-index:1;
- width:85px;height:85px;
- margin:auto;
- display:grid;place-items:center;
- border:2px solid #fff;
- border-radius:24px;
- font-size:32px;font-weight:900;
- background:linear-gradient(135deg,#ff3155,#8b5cf6,#168cff);
- box-shadow:0 0 20px #a855f7,0 0 50px #398bff;
-}
-header h1{
- position:relative;z-index:1;
- font-size:clamp(23px,5vw,38px);
- text-shadow:0 0 15px #22e6ff;
-}
-header p{position:relative;z-index:1;line-height:1.8;color:#e4eaff}
-.container{max-width:1050px;margin:35px auto;padding:0 16px}
-h2{
- color:#fff;
- text-shadow:0 0 15px #398bff;
- border-left:4px solid #ff3155;
- padding-left:12px;
-}
-.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{
- display:inline-block;
- color:white;
- border:1px solid #ffffff66;
- border-radius:12px;
- padding:12px 20px;
- font-weight:700;
- text-decoration:none;
- cursor:pointer;
- background:linear-gradient(110deg,#ff3155,#a855f7,#398bff);
- background-size:200% 200%;
- box-shadow:0 0 15px #a855f755;
- transition:.3s;
-}
-.btn:hover{
- transform:translateY(-4px) scale(1.03);
- box-shadow:0 0 25px #22e6ff99;
- background-position:100% 0;
-}
-.dark{background:linear-gradient(110deg,#111c3d,#29204c)}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:17px;
-}
-.service,.panel{
- position:relative;
- overflow:hidden;
- background:linear-gradient(145deg,#17203bdb,#21172fdb);
- border:1px solid #8b5cf666;
- border-radius:17px;
- padding:20px;
- box-shadow:0 5px 25px #0007,0 0 12px #7138db22;
- backdrop-filter:blur(12px);
- transition:.35s;
-}
-.service:before{
- content:"";
- position:absolute;
- top:0;left:0;
- width:100%;height:3px;
- background:linear-gradient(90deg,#ff3155,#a855f7,#22e6ff);
-}
-.service:hover{
- transform:translateY(-7px);
- border-color:#22e6ff;
- box-shadow:0 12px 30px #398bff44,0 0 20px #a855f755;
-}
-.service h3{color:#fff;margin-top:5px}
-.service p{color:#c3cce5;line-height:1.7}
-.panel{margin:22px 0}
-input,textarea{
- width:100%;
- padding:13px;
- margin:8px 0 15px;
- color:white;
- background:#0b1127;
- border:1px solid #7055b8;
- border-radius:10px;
- font-size:16px;
- outline:none;
-}
-input:focus,textarea:focus{
- border-color:#22e6ff;
- box-shadow:0 0 15px #22e6ff66;
-}
-label{color:#d9d7ff;font-weight:650}
-.admin-item{padding:14px;border-bottom:1px solid #ffffff22}
-.hidden{display:none!important}
-#status,#loginStatus{color:#22e6ff}
-footer{
- text-align:center;
- padding:30px 15px;
- color:#c5c9df;
- background:#080b18;
- border-top:1px solid #8b5cf6;
- box-shadow:0 -5px 30px #7138db22;
-}
-@media(max-width:600px){
- header{padding:38px 12px}
- .container{margin:22px auto}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .service{padding:14px}
- .service h3{font-size:15px}
- .service p{font-size:13px}
-}
+body{margin:0;background:#080b18;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px;background:linear-gradient(130deg,#14112b,#101e42,#32113e);box-shadow:0 0 35px #a855f7}
+.logo{width:85px;height:85px;margin:auto;display:grid;place-items:center;border-radius:24px;font-size:32px;font-weight:bold;background:linear-gradient(135deg,#ff3155,#a855f7,#398bff);box-shadow:0 0 35px #398bff}
+h1{font-size:clamp(22px,5vw,36px);text-shadow:0 0 15px #22e6ff}
+p{line-height:1.8;color:#d5dafa}
+.container{max-width:1050px;margin:30px auto;padding:0 15px}
+h2{border-left:4px solid #ff3155;padding-left:12px;text-shadow:0 0 12px #398bff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{padding:20px;background:linear-gradient(145deg,#17203b,#21172f);border:1px solid #8b5cf6;border-radius:16px;box-shadow:0 5px 20px #0008}
+.card h3{color:white}
+.card p{color:#c3cce5}
+.btn{display:inline-block;text-decoration:none;color:white;background:linear-gradient(110deg,#ff3155,#a855f7,#398bff);padding:12px 20px;border-radius:12px;margin:5px;font-weight:bold}
+footer{text-align:center;padding:25px;background:#080b18;border-top:1px solid #a855f7}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:13px}.card h3{font-size:15px}}
 </style>
+</head>
+<body>
+<header>
+<div class="logo">FC</div>
+<h1>FOYSAL COMPUTER & PHOTOCOPY</h1>
+<p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
+<a class="btn" href="tel:01755701801">📞 Call Now</a>
+<a class="btn" href="https://wa.me/8801755701801">💬 WhatsApp</a>
+</header>
+<main class="container">
+<h2>আমাদের সকল সেবা</h2>
+<div class="grid" id="services">
+<div class="card"><h3>📸 ছবি তোলা</h3><p>পাসপোর্ট সাইজ ছবি ও ছবি প্রিন্ট।</p></div>
+<div class="card"><h3>🛂 পাসপোর্ট</h3><p>পাসপোর্ট আবেদন সংক্রান্ত সহায়তা।</p></div>
+<div class="card"><h3>📝 অনলাইন আবেদন</h3><p>বিভিন্ন অনলাইন রেজিস্ট্রেশন ও আবেদন।</p></div>
+<div class="card"><h3>💼 চাকরির আবেদন</h3><p>সরকারি ও বেসরকারি চাকরির আবেদন।</p></div>
+<div class="card"><h3>📄 জন্ম নিবন্ধন</h3><p>জন্ম নিবন্ধন সংক্রান্ত অনলাইন সহায়তা।</p></div>
+<div class="card"><h3>🪪 NID সেবা</h3><p>জাতীয় পরিচয়পত্র সংক্রান্ত সহায়তা।</p></div>
+<div class="card"><h3>📧 ইমেইল ও CV</h3><p>ইমেইল খোলা ও CV তৈরি।</p></div>
+<div class="card"><h3>🎨 ব্যানার ও ডিজাইন</h3><p>ব্যানার, পোস্টার ও গ্রাফিক ডিজাইন।</p></div>
+<div class="card"><h3>🖨️ প্রিন্ট ও ফটোকপি</h3><p>কালার প্রিন্ট, ফটোকপি ও স্ক্যান।</p></div>
+<div class="card"><h3>⌨️ বাংলা ও ইংরেজি টাইপ</h3><p>বিভিন্ন ডকুমেন্ট টাইপিং।</p></div>
+<div class="card"><h3>💾 ডেটা রিকভারি</h3><p>হারানো ফাইল উদ্ধারের চেষ্টা।</p></div>
+<div class="card"><h3>🏡 ভূমি সেবা</h3><p>খতিয়ান, পর্চা ও নামজারি সহায়তা।</p></div>
+<div class="card"><h3>📑 দলিল লেখা</h3><p>দলিল ও ডকুমেন্ট টাইপিং।</p></div>
+<div class="card"><h3>🚗 ড্রাইভিং লাইসেন্স</h3><p>লাইসেন্স আবেদন সংক্রান্ত সহায়তা।</p></div>
+<div class="card"><h3>👮 পুলিশ ক্লিয়ারেন্স</h3><p>পুলিশ ক্লিয়ারেন্স ও অনলাইন GD।</p></div>
+<div class="card"><h3>🏢 e-TIN ও ট্রেড লাইসেন্স</h3><p>অনলাইন আবেদন সংক্রান্ত সহায়তা।</p></div>
+<div class="card"><h3>🎓 শিক্ষা সেবা</h3><p>পরীক্ষার ফলাফল ও মার্কশিট।</p></div>
+<div class="card"><h3>🎫 টিকিট</h3><p>বাস ও ট্রেনের টিকিট সংক্রান্ত সহায়তা।</p></div>
+</div>
+<section class="card" style="margin-top:25px;text-align:center">
+<h2>যোগাযোগ করুন</h2>
+<p>FOYSAL COMPUTER & PHOTOCOPY</p>
+<p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
+<p>01755701801</p>
+<a class="btn" href="tel:01755701801">Call</a>
+<a class="btn" href="https://wa.me/8801755701801">WhatsApp</a>
+</section>
+</main>
+<footer>© 2026 FOYSAL COMPUTER & PHOTOCOPY</footer>
+</body>
+</html>
