@@ -5,63 +5,279 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FOYSAL COMPUTER & PHOTOCOPY</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b18;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:45px 15px;background:linear-gradient(130deg,#14112b,#101e42,#32113e);box-shadow:0 0 35px #a855f7}
-.logo{width:85px;height:85px;margin:auto;display:grid;place-items:center;border-radius:24px;font-size:32px;font-weight:bold;background:linear-gradient(135deg,#ff3155,#a855f7,#398bff);box-shadow:0 0 35px #398bff}
+body{margin:0;background:#080b18;color:white;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{text-align:center;padding:42px 15px;background:linear-gradient(130deg,#14112b,#101e42,#32113e);border-bottom:2px solid #a855f7;box-shadow:0 0 35px #a855f755}
+.logo{width:82px;height:82px;margin:auto;display:grid;place-items:center;border-radius:23px;font-size:30px;font-weight:900;background:linear-gradient(135deg,#ff3155,#a855f7,#398bff);box-shadow:0 0 30px #398bff}
 h1{font-size:clamp(22px,5vw,36px);text-shadow:0 0 15px #22e6ff}
-p{line-height:1.8;color:#d5dafa}
+p{line-height:1.7;color:#d5dafa}
 .container{max-width:1050px;margin:30px auto;padding:0 15px}
 h2{border-left:4px solid #ff3155;padding-left:12px;text-shadow:0 0 12px #398bff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{padding:20px;background:linear-gradient(145deg,#17203b,#21172f);border:1px solid #8b5cf6;border-radius:16px;box-shadow:0 5px 20px #0008}
-.card h3{color:white}
+.card,.panel{padding:19px;background:linear-gradient(145deg,#17203b,#21172f);border:1px solid #8b5cf6;border-radius:16px;box-shadow:0 5px 20px #0008}
+.card{transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#22e6ff;box-shadow:0 0 20px #398bff55}
+.card h3{margin:7px 0;color:white}
 .card p{color:#c3cce5}
-.btn{display:inline-block;text-decoration:none;color:white;background:linear-gradient(110deg,#ff3155,#a855f7,#398bff);padding:12px 20px;border-radius:12px;margin:5px;font-weight:bold}
-footer{text-align:center;padding:25px;background:#080b18;border-top:1px solid #a855f7}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:13px}.card h3{font-size:15px}}
+.emoji{font-size:27px}
+.btn{display:inline-block;border:0;text-decoration:none;color:white;background:linear-gradient(110deg,#ff3155,#a855f7,#398bff);padding:11px 18px;border-radius:11px;margin:5px;font-weight:bold;cursor:pointer}
+.btn:hover{filter:brightness(1.2)}
+.secondary{background:linear-gradient(110deg,#111c3d,#29204c);border:1px solid #8b5cf6}
+.danger{background:linear-gradient(110deg,#991b1b,#ef4444)}
+input,textarea{width:100%;padding:13px;margin:8px 0 14px;color:white;background:#0b1127;border:1px solid #7055b8;border-radius:10px;font-size:16px}
+label{color:#d9d7ff;font-weight:650}
+.small{font-size:13px;color:#bbc6e2}
+.admin-item{padding:13px 0;border-bottom:1px solid #ffffff22}
+.hidden{display:none!important}
+#status,#loginStatus,#adminStatus{color:#22e6ff}
+footer{text-align:center;padding:25px;background:#080b18;border-top:1px solid #a855f7;margin-top:35px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.panel{padding:13px}.card h3{font-size:15px}.card p{font-size:13px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">FC</div>
-<h1>FOYSAL COMPUTER & PHOTOCOPY</h1>
-<p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
-<a class="btn" href="tel:01755701801">📞 Call Now</a>
-<a class="btn" href="https://wa.me/8801755701801">💬 WhatsApp</a>
+ <div class="logo">FC</div>
+ <h1>FOYSAL COMPUTER & PHOTOCOPY</h1>
+ <p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
+ <a class="btn" href="tel:01755701801">📞 Call Now</a>
+ <a class="btn secondary" href="https://wa.me/8801755701801" target="_blank">💬 WhatsApp</a>
 </header>
+
 <main class="container">
-<h2>আমাদের সকল সেবা</h2>
-<div class="grid" id="services">
-<div class="card"><h3>📸 ছবি তোলা</h3><p>পাসপোর্ট সাইজ ছবি ও ছবি প্রিন্ট।</p></div>
-<div class="card"><h3>🛂 পাসপোর্ট</h3><p>পাসপোর্ট আবেদন সংক্রান্ত সহায়তা।</p></div>
-<div class="card"><h3>📝 অনলাইন আবেদন</h3><p>বিভিন্ন অনলাইন রেজিস্ট্রেশন ও আবেদন।</p></div>
-<div class="card"><h3>💼 চাকরির আবেদন</h3><p>সরকারি ও বেসরকারি চাকরির আবেদন।</p></div>
-<div class="card"><h3>📄 জন্ম নিবন্ধন</h3><p>জন্ম নিবন্ধন সংক্রান্ত অনলাইন সহায়তা।</p></div>
-<div class="card"><h3>🪪 NID সেবা</h3><p>জাতীয় পরিচয়পত্র সংক্রান্ত সহায়তা।</p></div>
-<div class="card"><h3>📧 ইমেইল ও CV</h3><p>ইমেইল খোলা ও CV তৈরি।</p></div>
-<div class="card"><h3>🎨 ব্যানার ও ডিজাইন</h3><p>ব্যানার, পোস্টার ও গ্রাফিক ডিজাইন।</p></div>
-<div class="card"><h3>🖨️ প্রিন্ট ও ফটোকপি</h3><p>কালার প্রিন্ট, ফটোকপি ও স্ক্যান।</p></div>
-<div class="card"><h3>⌨️ বাংলা ও ইংরেজি টাইপ</h3><p>বিভিন্ন ডকুমেন্ট টাইপিং।</p></div>
-<div class="card"><h3>💾 ডেটা রিকভারি</h3><p>হারানো ফাইল উদ্ধারের চেষ্টা।</p></div>
-<div class="card"><h3>🏡 ভূমি সেবা</h3><p>খতিয়ান, পর্চা ও নামজারি সহায়তা।</p></div>
-<div class="card"><h3>📑 দলিল লেখা</h3><p>দলিল ও ডকুমেন্ট টাইপিং।</p></div>
-<div class="card"><h3>🚗 ড্রাইভিং লাইসেন্স</h3><p>লাইসেন্স আবেদন সংক্রান্ত সহায়তা।</p></div>
-<div class="card"><h3>👮 পুলিশ ক্লিয়ারেন্স</h3><p>পুলিশ ক্লিয়ারেন্স ও অনলাইন GD।</p></div>
-<div class="card"><h3>🏢 e-TIN ও ট্রেড লাইসেন্স</h3><p>অনলাইন আবেদন সংক্রান্ত সহায়তা।</p></div>
-<div class="card"><h3>🎓 শিক্ষা সেবা</h3><p>পরীক্ষার ফলাফল ও মার্কশিট।</p></div>
-<div class="card"><h3>🎫 টিকিট</h3><p>বাস ও ট্রেনের টিকিট সংক্রান্ত সহায়তা।</p></div>
-</div>
-<section class="card" style="margin-top:25px;text-align:center">
-<h2>যোগাযোগ করুন</h2>
-<p>FOYSAL COMPUTER & PHOTOCOPY</p>
-<p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
-<p>01755701801</p>
-<a class="btn" href="tel:01755701801">Call</a>
-<a class="btn" href="https://wa.me/8801755701801">WhatsApp</a>
-</section>
+ <section>
+  <h2>আমাদের সকল সেবা</h2>
+  <p>আপনার প্রয়োজনীয় কম্পিউটার ও অনলাইন সেবা এক জায়গায়।</p>
+  <div class="grid" id="services">
+   <div class="panel">সার্ভিস লোড হচ্ছে...</div>
+  </div>
+  <p id="status"></p>
+ </section>
+
+ <section class="panel" style="margin-top:25px;text-align:center">
+  <h2>যোগাযোগ করুন</h2>
+  <p>FOYSAL COMPUTER & PHOTOCOPY</p>
+  <p>নাকোল বাজার, ঘাসিয়াড়া মোড়, শ্রীপুর, মাগুরা</p>
+  <p>ফোন: 01755701801</p>
+  <a class="btn" href="tel:01755701801">কল করুন</a>
+  <a class="btn secondary" href="https://wa.me/8801755701801" target="_blank">WhatsApp</a>
+ </section>
+
+ <section class="panel" style="margin-top:25px">
+  <h2>Admin Panel</h2>
+  <p class="small">শুধুমাত্র অনুমোদিত Admin সার্ভিস পরিচালনা করতে পারবেন।</p>
+  <button class="btn" id="loginToggle" onclick="toggleLogin()">Admin Login</button>
+
+  <div id="loginBox" class="hidden">
+   <label>Admin Email</label>
+   <input id="adminEmail" type="email" placeholder="তোমার Admin Email">
+   <label>Password</label>
+   <input id="adminPassword" type="password" placeholder="Admin Password">
+   <button class="btn" onclick="login()">Login</button>
+   <p id="loginStatus"></p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+   <h2>সার্ভিস যোগ / পরিবর্তন</h2>
+   <p id="adminStatus">Admin হিসেবে লগইন হয়েছে।</p>
+   <label>সার্ভিসের নাম</label>
+   <input id="serviceName" placeholder="যেমন: অনলাইন আবেদন">
+   <label>সার্ভিসের বিবরণ</label>
+   <textarea id="serviceDescription" rows="3" placeholder="সার্ভিসের বিস্তারিত লিখুন"></textarea>
+   <label>ক্যাটাগরি</label>
+   <input id="serviceCategory" placeholder="যেমন: অনলাইন সেবা">
+   <button class="btn" onclick="saveService()">সংরক্ষণ করুন</button>
+   <button class="btn secondary" onclick="cancelEdit()">বাতিল</button>
+   <h2>সার্ভিস তালিকা</h2>
+   <div id="adminServices">লোড হচ্ছে...</div>
+   <button class="btn danger" onclick="logout()">Logout</button>
+  </div>
+ </section>
 </main>
-<footer>© 2026 FOYSAL COMPUTER & PHOTOCOPY</footer>
+
+<footer>
+ <strong>FOYSAL COMPUTER & PHOTOCOPY</strong>
+ <p>সকল ডিজিটাল সেবা এক ঠিকানায়।</p>
+ <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+const SUPABASE_URL="https://hastqhncctxcgnjuceov.supabase.co";
+const SUPABASE_KEY="sb_publishable_4XK6lmpRZrCnnRGuxMVP_Q_16t21u42";
+const OWNER_UID="123721b5-aed9-4885-8cab-83afa629cd19";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let editingId=null;
+
+const icons={
+ photo:"📸",passport:"🛂",registration:"📝",job:"💼",
+ birth:"📄",nid:"🪪","email-cv":"📧",design:"🎨",
+ print:"🖨️",typing:"⌨️",recovery:"💾",land:"🏡",
+ deed:"📑",license:"🚗",police:"👮","tin-trade":"🏢",
+ education:"🎓",ticket:"🎫"
+};
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function toggleLogin(){
+ document.getElementById("loginBox").classList.toggle("hidden");
+}
+
+async function loadServices(){
+ const box=document.getElementById("services");
+ const {data,error}=await db.from("services")
+  .select("id,slug,name,description,category")
+  .eq("is_active",true).order("sort_order");
+
+ if(error){
+  box.innerHTML='<div class="panel">সার্ভিস লোড করা যায়নি।</div>';
+  document.getElementById("status").textContent=error.message;
+  return;
+ }
+ if(!data || !data.length){
+  box.innerHTML='<div class="panel">এখনো কোনো সার্ভিস নেই।</div>';
+  return;
+ }
+ box.innerHTML=data.map(s=>`
+  <article class="card">
+   <div class="emoji">${icons[s.slug]||"✨"}</div>
+   <h3>${escapeHTML(s.name)}</h3>
+   <p>${escapeHTML(s.description)}</p>
+   <span class="small">${escapeHTML(s.category||"অন্যান্য")}</span>
+  </article>
+ `).join("");
+ document.getElementById("status").textContent="";
+}
+
+async function login(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("loginStatus");
+ if(!email||!password){msg.textContent="Email ও Password লিখুন।";return;}
+ msg.textContent="Login হচ্ছে...";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent="Login হয়নি: "+error.message;return;}
+ if(data.user.id!==OWNER_UID){
+  await db.auth.signOut();
+  msg.textContent="এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।";
+  return;
+ }
+ currentUser=data.user;
+ showAdmin();
+}
+
+function showAdmin(){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("loginToggle").classList.add("hidden");
+ document.getElementById("adminPanel").classList.remove("hidden");
+ document.getElementById("adminStatus").textContent="Admin হিসেবে লগইন হয়েছে।";
+ loadAdminServices();
+}
+
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error||!data.session)return;
+ if(data.session.user.id===OWNER_UID){
+  currentUser=data.session.user;
+  showAdmin();
+ }else{
+  await db.auth.signOut();
+ }
+}
+
+async function saveService(){
+ if(!currentUser||currentUser.id!==OWNER_UID){
+  alert("প্রথমে Admin Login করুন।");return;
+ }
+ const name=document.getElementById("serviceName").value.trim();
+ const description=document.getElementById("serviceDescription").value.trim();
+ const category=document.getElementById("serviceCategory").value.trim()||"অন্যান্য";
+ if(!name){alert("সার্ভিসের নাম লিখুন।");return;}
+
+ let result;
+ if(editingId){
+  result=await db.from("services").update({name,description,category}).eq("id",editingId);
+ }else{
+  result=await db.from("services").insert({
+   slug:"custom-"+Date.now(),
+   name,description,category,
+   is_active:true,sort_order:100
+  });
+ }
+ if(result.error){alert("সমস্যা: "+result.error.message);return;}
+ alert("সার্ভিস সংরক্ষণ হয়েছে।");
+ cancelEdit();
+ await loadServices();
+ await loadAdminServices();
+}
+
+async function loadAdminServices(){
+ const box=document.getElementById("adminServices");
+ const {data,error}=await db.from("services").select("*").order("sort_order");
+ if(error){box.textContent="তালিকা লোড হয়নি: "+error.message;return;}
+ if(!data.length){box.textContent="কোনো সার্ভিস নেই।";return;}
+ box.innerHTML=data.map(s=>`
+  <div class="admin-item">
+   <strong>${escapeHTML(s.name)}</strong>
+   <p class="small">${escapeHTML(s.category||"অন্যান্য")} · ${s.is_active?"সক্রিয়":"লুকানো"}</p>
+   <button class="btn secondary" onclick="editService('${s.id}')">Edit</button>
+   <button class="btn danger" onclick="deleteService('${s.id}')">Delete</button>
+   <button class="btn secondary" onclick="toggleActive('${s.id}',${!s.is_active})">${s.is_active?"Hide":"Show"}</button>
+  </div>
+ `).join("");
+}
+
+async function editService(id){
+ const {data,error}=await db.from("services").select("*").eq("id",id).single();
+ if(error){alert(error.message);return;}
+ editingId=id;
+ document.getElementById("serviceName").value=data.name||"";
+ document.getElementById("serviceDescription").value=data.description||"";
+ document.getElementById("serviceCategory").value=data.category||"";
+ document.getElementById("serviceName").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteService(id){
+ if(!confirm("এই সার্ভিসটি স্থায়ীভাবে মুছে ফেলবেন?"))return;
+ const {error}=await db.from("services").delete().eq("id",id);
+ if(error){alert("মুছতে সমস্যা: "+error.message);return;}
+ await loadServices();
+ await loadAdminServices();
+}
+
+async function toggleActive(id,value){
+ const {error}=await db.from("services").update({is_active:value}).eq("id",id);
+ if(error){alert(error.message);return;}
+ await loadServices();
+ await loadAdminServices();
+}
+
+function cancelEdit(){
+ editingId=null;
+ document.getElementById("serviceName").value="";
+ document.getElementById("serviceDescription").value="";
+ document.getElementById("serviceCategory").value="";
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("loginToggle").classList.remove("hidden");
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("adminPassword").value="";
+ document.getElementById("loginStatus").textContent="";
+}
+
+loadServices();
+checkSession();
+</script>
 </body>
 </html>
